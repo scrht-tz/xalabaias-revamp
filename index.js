@@ -1,0 +1,11 @@
+const {Client, Events, GatewayIntentBits} = require('discord.js');
+const {token} = require('/.config.json')
+
+
+const client = new Client({intents : [GatewayIntentBits.Guilds]});
+
+client.once(Events.ClientReady, (readyClient) => {
+    console.log(`Pronto! Anticristo tá on como ${readyClient.user.tag}`);
+});
+
+client.login(token);
